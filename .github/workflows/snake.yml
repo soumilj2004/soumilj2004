@@ -2,12 +2,11 @@ name: Update contribution snake
 
 on:
   schedule:
-    - cron: "17 20 * * *"
+    - cron: "17 */12 * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - scripts/snake.py
       - .github/workflows/snake.yml
 
 permissions:
@@ -16,15 +15,20 @@ permissions:
 jobs:
   snake:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/snake.py assets/snake.svg
+      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake-dark.svg?palette=github-dark
+            assets/snake-light.svg?palette=github-light
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USER: ${{ github.repository_owner }}
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/snake.svg
+          git add assets/snake-dark.svg assets/snake-light.svg
           git diff --cached --quiet || { git commit -m "Update contribution snake"; git pull --rebase; git push; }
