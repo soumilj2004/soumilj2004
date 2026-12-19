@@ -25,7 +25,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/snake.svg" width="100%" alt="A snake eating my contribution graph" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg" />
+    <img src="assets/snake-light.svg" width="100%" alt="A snake eating my contribution graph" />
+  </picture>
 </p>
 
 <p align="center"><sub>Open to AI/ML and software engineering roles, Bangalore or remote.</sub></p>
